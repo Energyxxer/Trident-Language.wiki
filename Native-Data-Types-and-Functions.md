@@ -6,14 +6,16 @@ Trident offers a set of functions that you can use within interpolation blocks t
 Can represent whole numbers from -2^31 to 2^31-1.
 ### Can cast to:
 1. real
-2. All numeric NBT tags (nbt, tag_byte, tag_short, tag_int, tag_float, tag_double, tag_long)
+2. nbt (defaults to tag_int)
+3. All numeric NBT tags: tag_byte, tag_short, tag_int, tag_float, tag_double, tag_long
 
 ## real
 (Immutable)
 Can represent floating point numbers (internally a double).
 ### Can cast to:
 1. integer
-2. nbt, tag_float
+2. nbt (defaults to tag_double)
+3. Floating-point numeric NBT tags: tag_float, tag_double
 
 ## boolean
 (Immutable)
