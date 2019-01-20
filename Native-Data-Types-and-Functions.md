@@ -65,6 +65,7 @@ Represents a range with optional integer bounds, such as 5..9, 3.., ..17
 Represents a collection of key-value pairs. Keys must be strings, values can be of any type allowed in a variable.
 ### Members:
 *. [any identifier] : The value associated with the given identifier key. Returns null if doesn't exist, and can be set.
+1. map : function(filter). For each key-value pair in the dictionary, it sends them through the filter callback function, and adds the return value of that callback function into a new dictionary under the original key name, which is then returned. The filter is a function of the form: function(key, value)
 
 ### Indexer
 dict[key] Returns the value associated with the given key, except retrieved from a string literal or value, rather than an identifier.
@@ -84,6 +85,7 @@ Represents an ordered collection of values. Values can be of any type allowed in
 6. indexOf : function(value). Returns the first index at which the given value is found inside the list, searching from the beginning. Returns -1 if not found.
 7. lastIndexOf : function(value). Returns the last index at which the given value is found inside the list, searching from the end. Returns -1 if not found.
 8. isEmpty : function(). Returns true if there are no elements in this list, false otherwise.
+9. map : function(filter). For each element in the list, it sends it through the filter callback function, and adds the return value of that callback function into a new list, which is then returned. The filter is a function of the form: function(elem)
 
 ### Indexer
 list[index] Returns the element at the given index.
@@ -99,6 +101,23 @@ Iteration values for a list are each of the elements inside that list. The order
 
 ### Indexer
 compound[key] Returns the tag with the given key. Null if it doesn't exist.
+
+## block
+(Mutable)
+Represents a block with a type, an NBT tag and a blockstate.
+
+### Members:
+1. blockType : resource. The type of this block. Must be a valid existing non-null block type.
+2. blockTag : tag_compound. The NBT tag of this block. May be null.
+3. blockState : dictionary. A dictionary representing the blockstate of this block, where the key and value are both strings. May be null. Internally, this is an property with a getter and a setter, so changes to the dictionary retrieved with `get` will not be applied to this block's blockstate; and should instead be `set` back to this block.
+
+## item
+(Mutable)
+Represents an item with a type and an NBT tag.
+
+### Members:
+1. itemType : resource. The type of this item. Must be a valid existing non-null item type.
+2. itemTag : tag_compound. The NBT tag of this item. May be null.
 
 # Constructors
 * new int_range(min, max) : Creates an integer range with the specified min and max. Both min and max are optional.
