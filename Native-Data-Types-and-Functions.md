@@ -126,8 +126,37 @@ compound[key] Returns the tag with the given key. Null if it doesn't exist.
 # Native Objects
 Trident also generates a few global objects containing useful functions. They are the following:
 ## Math
+* PI : real. A real value close to the ratio of the circumference of a circle to its diameter.
+* E : real. A real value close to Euler's number, the base of the natural logarithms.
 * pow : function(base, exponent). Returns the value of the first argument raised to the power of the second argument.
-* sqrt : function(number). Returns the square root of the given argument.
+* min : function(a, b). Returns the lesser of the two arguments.
+* max : function(a, b). Returns the greater of the two arguments.
+* abs : function(x). Returns the absolute value of the given argument.
+* floor : function(x). Returns the largest real value that is less than or equal to the argument and is equal to a mathematical integer.
+* ceil : function(x). Returns the smallest real value that is greater than or equal to the argument and is equal to a mathematical integer.
+* round : function(x). Returns the closest integer to the argument, with ties to positive infinity.
+* floorMod: function(x, y). Returns the floor modulus of the integer arguments. The floor modulus is `x - (floorDiv(x, y) * y)}`, has the same sign as the divisor `y`, and is in the range of `-abs(y) < r < abs(y)`.
+* floorDiv: function(x, y). Returns the largest integer value that is less than or equal to the algebraic quotient.
+* signum: function(x). Returns the signum function of the argument; zero if the argument is zero, 1 if the argument is greater than zero, -1 if the argument is less than zero.
+* sin: function(a). Returns the trigonometric sine of an angle in radians.
+* cos: function(a). Returns the trigonometric cosine of an angle in radians.
+* tan: function(a). Returns the trigonometric tangent of an angle in radians.
+* sinh: function(a). Returns the hyperbolic sine of an angle in radians.
+* cosh: function(a). Returns the hyperbolic cosine of an angle in radians.
+* tanh: function(a). Returns the hyperbolic tangent of an angle in radians.
+* asin: function(a). Returns the inverse trigonometric sine of a value, result in radians.
+* acos: function(a). Returns the inverse trigonometric cosine of a value, result in radians.
+* atan: function(a). Returns the inverse trigonometric tangent of a value, result in radians.
+* atan2: function(x, y). Returns the angle _theta _from the conversion of rectangular coordinates (`x`, `y`) to polar coordinates (r, _theta_).
+* log: function(a). Returns the natural logarithm (base _e_) of a `real` value.
+* log10: function(a). Returns the base 10 logarithm of a `real` value.
+* log2: function(a). Returns the base 2 logarithm of a `real` value.
+* toRadians: function(deg). Converts an angle measured in degrees to an approximately equivalent angle measured in radians.
+* toDegrees: function(rad). Converts an angle measured in radians to an approximately equivalent angle measured in degrees.
+* sqrt : function(x). Returns the square root of the given argument.
+* cbrt : function(x). Returns the cube root of the given argument.
+* exp : function(x). Returns Euler's number e raised to the power of a real argument.
+* random : function(x). Returns a pseudo-random real number between 0.0 (inclusive) and 1.0 (exclusive) with an approximately uniform distribution.
 
 ## Text
 * parse : function(raw_text). Parses the given raw json text string and tries to turn it into a text component.
