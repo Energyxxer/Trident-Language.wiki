@@ -27,12 +27,18 @@ Can represent a sequence of characters.
 ### Members:
 1. **length** : integer. The number of characters in the string.
 2. **substring** : function(start, end). Takes either 1 or 2 integer parameters (end is optional). Returns the sequence of characters between the start (inclusive) and the end (exclusive) as a new string. If end is not specified, it defaults to the length of the string.
-3. **indexOf** : function(str). Returns the first index at which the given string is found inside the original string, searching from the beginning. Returns -1 if not found.
-4. **lastIndexOf** : function(str). Returns the last index at which the given string is found inside the original string, searching from the end. Returns -1 if not found.
-5. **split** : function(delimiter). Splits the string wherever it finds the given delimiter, and returns a list containing those substrings.
-6. **replace** : function(target, replacement). Replaces all occurrences of the target string with the replacement string, and returns the result.
-7. **toUpperCase** : function(). Returns the string, replacing all letters with their uppercase counterpart.
-8. **toLowerCase** : function(). Returns the string, replacing all letters with their lowercase counterpart.
+3. **contains** : function(str). Returns true if the string contains the given argument at least once, false otherwise.
+4. **matches** : function(str). Returns true if the entire string matches the given regex string.
+5. **indexOf** : function(str). Returns the first index at which the given string is found inside the original string, searching from the beginning. Returns -1 if not found.
+6. **lastIndexOf** : function(str). Returns the last index at which the given string is found inside the original string, searching from the end. Returns -1 if not found.
+7. **startsWith** : function(str). Returns true if the first characters of the string match the entirety of the given argument, false otherwise.
+8. **endsWith** : function(str). Returns true if the last characters of the string match the entirety of the given argument, false otherwise.
+9. **split** : function(delimiter). Splits the string wherever it finds the given delimiter, and returns a list containing those substrings.
+10. **replace** : function(target, replacement). Replaces all occurrences of the target string with the replacement string, and returns the result.
+11. **replaceFirst** : function(target, replacement). Replaces the first occurrence of the target string with the replacement string, and returns the result.
+12. **toUpperCase** : function(). Returns the string, replacing all letters with their uppercase counterpart.
+13. **toLowerCase** : function(). Returns the string, replacing all letters with their lowercase counterpart.
+14. **trim** : function(). Returns the string, removing all leading and trailing whitespace from it.
 
 ### Indexer:
 str[index] Returns a string containing the single character at the given index.
@@ -72,8 +78,12 @@ Represents an ordered collection of values. Values can be of any type allowed in
 ### Members:
 1. length : integer. The number of elements in the list.
 2. add : function(value). Appends the given value to the end of this list.
-3. remove : function(value). Removes the first instance of the given value from the list, if it exists. Otherwise, it does nothing.
-4. isEmpty : function(). Returns true if there are no elements in this list, false otherwise.
+3. insert : function(value, index). Inserts the given value at the specified index. Elements at the given index and above will be moved one index up to make space for the new value.
+4. contains : function(value). Returns true if the list contains the given value as an element, false otherwise.
+5. remove : function(value). Removes the first instance of the given value from the list, if it exists. Otherwise, it does nothing.
+6. indexOf : function(value). Returns the first index at which the given value is found inside the list, searching from the beginning. Returns -1 if not found.
+7. lastIndexOf : function(value). Returns the last index at which the given value is found inside the list, searching from the end. Returns -1 if not found.
+8. isEmpty : function(). Returns true if there are no elements in this list, false otherwise.
 
 ### Indexer
 list[index] Returns the element at the given index.
@@ -87,6 +97,8 @@ Iteration values for a list are each of the elements inside that list. The order
 1. toDictionary : function(). Returns a dictionary object containing similar contents to this compound. It recursively replaces all nbt tags with regular values. For instance, tag_int becomes integer, tag_string becomes string, tag_float becomes real, tag_byte becomes integer, tag_compound becomes dictionary via the same process, etc.
 2. merge: function(other). Creates a new compound tag containing values combined from this compound and the one given. Tags from the `other` compound take priority over those from the executing compound. Returns the merged compound.
 
+### Indexer
+compound[key] Returns the tag with the given key. Null if it doesn't exist.
 
 # Constructors
 * new int_range(min, max) : Creates an integer range with the specified min and max. Both min and max are optional.
