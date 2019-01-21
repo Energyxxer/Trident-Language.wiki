@@ -66,6 +66,9 @@ Represents a collection of key-value pairs. Keys must be strings, values can be 
 ### Members:
 *. [any identifier] : The value associated with the given identifier key. Returns null if doesn't exist, and can be set.
 1. map : function(filter). For each key-value pair in the dictionary, it sends them through the filter callback function, and adds the return value of that callback function into a new dictionary under the original key name, which is then returned. The filter is a function of the form: function(key, value)
+2. merge: function(other). Creates a new dictionary containing values combined from this dictionary and the one given. Tags from the `other` dictionary take priority over those from the executing dictionary. Returns the merged dictionary.
+3. remove: function(key). Removes an element with the given key, if it exists.
+4. clear: function(). Removes all elements from this dictionary.
 
 ### Indexer
 dict[key] Returns the value associated with the given key, except retrieved from a string literal or value, rather than an identifier.
